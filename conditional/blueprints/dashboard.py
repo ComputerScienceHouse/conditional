@@ -61,7 +61,7 @@ def display_dashboard(user_dict=None):
     h_meetings = [(m.meeting_id, m.attendance_status) for m in get_hm(user_dict['account'])]
     spring['hm_missed'] = len([h for h in h_meetings if h[1] == "Absent"])
     eval_entry = SpringEval.query.filter(SpringEval.uid == uid,
-                                         SpringEval.date_created > start_of_year(),
+                                         SpringEval.date_created >= start_of_year(),
                                          SpringEval.active == True).first()  # pylint: disable=singleton-comparison
     if eval_entry is not None:
         spring['status'] = eval_entry.status
