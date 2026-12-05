@@ -560,6 +560,7 @@ def clear_active_members(user_dict=None):
 
 
 @member_management_bp.route('/manage/export_active_list', methods=['GET'])
+@auth.oidc_auth("default")
 def export_active_list():
     sio = io.StringIO()
     csvw = csv.writer(sio)
