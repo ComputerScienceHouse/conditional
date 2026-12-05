@@ -11,7 +11,6 @@ from conditional.models.models import MemberHouseMeetingAttendance
 from conditional.models.models import MemberSeminarAttendance
 from conditional.models.models import MemberSeminarHost
 from conditional.models.models import TechnicalSeminar
-from conditional.util.cache import service_cache
 from conditional.util.ldap import ldap_get_active_member_uids, ldap_get_intro_member_uids, ldap_is_active
 from conditional.util.ldap import ldap_is_intromember
 from conditional.util.ldap import ldap_get_member
