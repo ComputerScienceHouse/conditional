@@ -169,22 +169,17 @@ def health():
 
 
 @app.route("/gatekeep/<int:username>")
+@app.token_auth("default")
 def gatekeep_user(username):
-    token = request.headers.get("X-VOTE-TOKEN", "")
-    if token != app.config["VOTE_TOKEN"]:
-        return "Users cannot access this page", 403
     try:
         gatekeep_data = gatekeep_status(username)
     except KeyError:
         return "", 404
-
     return gatekeep_data, 200
 
 @app.route("/gatekeep")
+@app.token_auth("default")
 def gatekeep_all():
-    token = request.headers.get("X-VOTE-TOKEN", "")
-    if token != app.config["VOTE_TOKEN"]:
-        return "Users cannot access this page", 403
     return list(get_voting_members()), 200
 
 
